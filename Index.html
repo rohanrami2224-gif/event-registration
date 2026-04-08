@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Lumina Events | Registration Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0a0f2a, #030617);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow-x: hidden;
+        }
+
+        /* ========= ANIMATED BACKGROUND ========= */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            background: radial-gradient(circle at center, rgba(99,102,241,0.4), rgba(139,92,246,0.1));
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: floatOrb 18s infinite alternate ease-in-out;
+        }
+
+        .orb1 {
+            width: 55vw;
+            height: 55vw;
+            top: -15vh;
+            left: -20vw;
+            background: radial-gradient(circle, #6366f1, #a855f7);
+            opacity: 0.25;
+            animation-duration: 22s;
+        }
+
+        .orb2 {
+            width: 65vw;
+            height: 65vw;
+            bottom: -30vh;
+            right: -25vw;
+            background: radial-gradient(circle, #3b82f6, #06b6d4);
+            opacity: 0.2;
+            animation-duration: 25s;
+            animation-direction: alternate-reverse;
+        }
+
+        .orb3 {
+            width: 40vw;
+            height: 40vw;
+            top: 40%;
+            left: 30%;
+            background: radial-gradient(circle, #ec4899, #f43f5e);
+            opacity: 0.15;
+            filter: blur(80px);
+            animation-duration: 19s;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 15% 30%, #fff, rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 75% 65%, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 42% 87%, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90% 12%, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 8% 92%, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 55% 22%, #fff, rgba(0,0,0,0));
+            background-repeat: no-repeat;
+            background-size: 200px 200px;
+            opacity: 0.5;
+            animation: twinkle 4s infinite alternate;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 8%) scale(1.08); }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+
+        /* glass morphic card style */
+        .card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(14px);
+            border-radius: 2rem;
+            padding: 2rem;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.15);
+            z-index: 2;
+        }
+
+        .admin-card {
+            max-width: 1280px;
+            width: 100%;
+        }
+
+        h2 {
+            background: linear-gradient(135deg, #ffffff, #c7d2fe);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #e2e8f0;
+            letter-spacing: 0.3px;
+        }
+
+        .form-control, .form-select {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #475569;
+            border-radius: 1rem;
+            padding: 0.85rem 1rem;
+            color: #f1f5f9;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: #1e293b;
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.25);
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .btn-primary {
+            background: linear-gradient(105deg, #6366f1, #8b5cf6);
+            border: none;
+            padding: 0.85rem;
+            border-radius: 1.25rem;
+            font-weight: 700;
+            font-size: 1rem;
+            width: 100%;
+            color: white;
+            transition: all 0.25s ease;
+            box-shadow: 0 5px 12px rgba(99,102,241,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(105deg, #4f46e5, #7c3aed);
+            box-shadow: 0 10px 20px rgba(99,102,241,0.4);
+        }
+
+        .btn-primary:disabled {
+            background: #475569;
+            transform: none;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #334155;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            color: #f1f5f9;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+            transform: scale(0.97);
+        }
+
+        .btn-danger {
+            background: #e11d48;
+            border: none;
+            border-radius: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-danger:hover {
+            background: #be123c;
+            transform: scale(0.96);
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #64748b;
+            color: #e2e8f0;
+            border-radius: 1rem;
+            padding: 0.6rem 1.2rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: #a5b4fc;
+            color: white;
+        }
+
+        .admin-btn {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(4px);
+            border: 1px solid #818cf8;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            width: 100%;
+            margin-top: 1.2rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .admin-btn:hover {
+            background: rgba(129, 140, 248, 0.2);
+            border-color: #a5b4fc;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .table {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 1rem;
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+        }
+
+        .table thead {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .table thead th {
+            padding: 1rem;
+            font-weight: 700;
+            border-bottom: none;
+        }
+
+        .table tbody tr {
+            transition: background 0.2s;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(99, 102, 241, 0.2);
+        }
+
+        /* IMPROVED: High contrast text for table cells - names and data clearly visible */
+        .table tbody td {
+            color: #f8fafc !important;
+            font-weight: 500;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+        }
+        
+        /* Ensure name column is extra bold and bright */
+        .table tbody td:nth-child(2) {
+            color: #ffffff !important;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .badge-event {
+            background: linear-gradient(145deg, #818cf8, #6366f1);
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: inline-block;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #1e293b;
+            backdrop-filter: blur(12px);
+            border-left: 5px solid #10b981;
+            color: white;
+            padding: 0.9rem 1.6rem;
+            border-radius: 1.2rem;
+            font-weight: 600;
+            z-index: 2000;
+            animation: slideGlow 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            font-size: 0.9rem;
+        }
+
+        .toast-error {
+            border-left-color: #f97316;
+            background: #2d1a1f;
+        }
+
+        @keyframes slideGlow {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-box {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(18px);
+            border-radius: 2rem;
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 30px 40px rgba(0,0,0,0.5);
+            animation: scaleUp 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .server-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            z-index: 1100;
+            backdrop-filter: blur(8px);
+            background: rgba(0,0,0,0.6);
+            letter-spacing: 0.3px;
+        }
+
+        .server-online {
+            background: #10b981cc;
+            color: white;
+            border-left: 3px solid #34d399;
+        }
+
+        .server-offline {
+            background: #ef4444cc;
+            color: white;
+        }
+
+        .btn-block {
+            width: 100%;
+            margin-top: 0.8rem;
+        }
+
+        .d-flex.gap-2 {
+            gap: 0.75rem;
+        }
+
+        .table td, .table th {
+            vertical-align: middle;
+        }
+
+        /* Extra admin table text visibility */
+        .admin-card .table td {
+            color: #f1f5f9 !important;
+            font-size: 0.95rem;
+        }
+        
+        .admin-card .table td:nth-child(2) {
+            color: #ffffff !important;
+            font-weight: 700;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+        
+        .text-muted-custom {
+            color: #a0aec0;
+        }
+        
+        /* Delete button inside admin panel - ensure visibility */
+        .delete-admin-btn {
+            background: #dc2626;
+            border: none;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+        .delete-admin-btn:hover {
+            background: #b91c1c;
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body>
+<div class="animated-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="stars"></div>
+</div>
+<div id="app"></div>
+
+<script>
+    // Fixed API URL
+    const API_BASE = 'http://localhost:3000';
+    let isServerOnline = false;
+
+    async function checkServerStatus() {
+        try {
+            console.log('Checking server heartbeat...');
+            const response = await fetch(`${API_BASE}/api/registrations`, { method: 'HEAD', cache: 'no-store' });
+            if (response.ok) {
+                isServerOnline = true;
+            } else {
+                isServerOnline = false;
+            }
+        } catch (error) {
+            isServerOnline = false;
+            console.warn('Server offline mode');
+        }
+        updateServerStatus();
+        return isServerOnline;
+    }
+
+    function updateServerStatus() {
+        let statusDiv = document.getElementById('serverStatus');
+        if (!statusDiv) {
+            statusDiv = document.createElement('div');
+            statusDiv.id = 'serverStatus';
+            statusDiv.className = 'server-status';
+            document.body.appendChild(statusDiv);
+        }
+        if (isServerOnline) {
+            statusDiv.className = 'server-status server-online';
+            statusDiv.innerHTML = '🟢 LIVE SYNC · CLOUD ACTIVE';
+        } else {
+            statusDiv.className = 'server-status server-offline';
+            statusDiv.innerHTML = '⚡ OFFLINE MODE · LOCAL STORAGE';
+        }
+    }
+
+    async function loadRegistrationsFromServer() {
+        if (!isServerOnline) return null;
+        try {
+            const response = await fetch(`${API_BASE}/api/registrations`);
+            if (response.ok) return await response.json();
+        } catch (error) { console.log('fetch err'); }
+        return null;
+    }
+
+    async function addRegistrationToServer(name, eventName) {
+        if (!isServerOnline) return null;
+        try {
+            const response = await fetch(`${API_BASE}/api/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, event: eventName })
+            });
+            if (response.ok) return await response.json();
+        } catch (error) {}
+        return null;
+    }
+
+    async function deleteRegistrationFromServer(id) {
+        if (!isServerOnline) return false;
+        try {
+            const response = await fetch(`${API_BASE}/api/registrations/${id}`, { method: 'DELETE' });
+            return response.ok;
+        } catch (error) { return false; }
+    }
+
+    async function adminLogin(username, password) {
+        try {
+            const response = await fetch(`${API_BASE}/api/admin/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            if (response.ok) return await response.json();
+        } catch (error) {}
+        return null;
+    }
+
+    let registrations = [];
+
+    async function loadData() {
+        await checkServerStatus();
+        if (isServerOnline) {
+            const serverData = await loadRegistrationsFromServer();
+            if (serverData && Array.isArray(serverData)) {
+                registrations = serverData;
+                saveToLocalBackup();
+                return;
+            }
+        }
+        let stored = localStorage.getItem("eventRegistrations");
+        if (stored) registrations = JSON.parse(stored);
+        else registrations = [];
+    }
+
+    function saveToLocalBackup() {
+        localStorage.setItem("eventRegistrations", JSON.stringify(registrations));
+    }
+
+    async function addRegistration(name, eventName) {
+        if (isServerOnline) {
+            const result = await addRegistrationToServer(name, eventName);
+            if (result && result.success) {
+                await refreshData();
+                return true;
+            }
+        }
+        let newId = registrations.length > 0 ? Math.max(...registrations.map(r => r.id)) + 1 : 1;
+        registrations.push({
+            id: newId,
+            name: name.trim(),
+            event: eventName,
+            registered_at: new Date().toISOString()
+        });
+        saveToLocalBackup();
+        return true;
+    }
+
+    async function deleteRegistration(id) {
+        if (isServerOnline) {
+            const deleted = await deleteRegistrationFromServer(id);
+            if (deleted) {
+                await refreshData();
+                return true;
+            }
+        }
+        registrations = registrations.filter(r => r.id !== id);
+        saveToLocalBackup();
+        return true;
+    }
+
+    async function refreshData() {
+        if (isServerOnline) {
+            const serverData = await loadRegistrationsFromServer();
+            if (serverData && Array.isArray(serverData)) {
+                registrations = serverData;
+                saveToLocalBackup();
+            }
+        }
+    }
+
+    function showMessage(msg, isError = false) {
+        let toast = document.createElement("div");
+        toast.className = "toast-msg" + (isError ? " toast-error" : "");
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2700);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderPublicView() {
+        let app = document.getElementById("app");
+        app.innerHTML = `
+            <div class="card" style="animation: scaleUp 0.4s ease-out;">
+                <h2>✨ LUMINA REGISTRY</h2>
+                <form id="registerForm">
+                    <div class="mb-3">
+                        <label class="form-label">🌟 Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Alex Morgan" autocomplete="off" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">🎭 Select Experience</label>
+                        <select id="event" class="form-select" required>
+                            <option value="" disabled selected>— choose journey —</option>
+                            <option value="Tech Fest">🚀 Tech Fest</option>
+                            <option value="Cultural Event">🎨 Cultural Event</option>
+                            <option value="Workshop">💡 Workshop</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn-primary">✦ Register Now ✦</button>
+                </form>
+                <button id="openAdminBtn" class="admin-btn">🔐 Admin Portal (secure)</button>
+            </div>
+        `;
+
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            let name = document.getElementById("name").value.trim();
+            let eventVal = document.getElementById("event").value;
+            let submitBtn = document.getElementById("submitBtn");
+            if (!name) { showMessage("Please enter your full name", true); return; }
+            if (!eventVal) { showMessage("Select an event to continue", true); return; }
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading-spinner"></span>registering...';
+            const success = await addRegistration(name, eventVal);
+            if (success) {
+                showMessage("🎉 Registration successful! Welcome aboard.");
+                document.getElementById("registerForm").reset();
+            } else {
+                showMessage("⚠️ Registration failed, try again.", true);
+            }
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '✦ Register Now ✦';
+        });
+
+        document.getElementById("openAdminBtn").addEventListener("click", () => showLoginModal());
+    }
+
+    function showLoginModal() {
+        let modal = document.createElement("div");
+        modal.className = "modal-overlay";
+        modal.innerHTML = `
+            <div class="modal-box">
+                <h4 class="mb-3" style="color:white; font-weight:700;">🔒 ADMIN VAULT</h4>
+                <input type="text" id="adminUsername" class="form-control mb-2" placeholder="Username" autocomplete="off" value="admin">
+                <input type="password" id="adminPassword" class="form-control mb-3" placeholder="Password" autocomplete="off" value="admin123">
+                <button id="submitLogin" class="btn-primary btn-block">Unlock Portal</button>
+                <button id="closeModal" class="btn-outline btn-block" style="margin-top: 12px;">Cancel</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        document.getElementById("submitLogin").addEventListener("click", async () => {
+            let username = document.getElementById("adminUsername").value;
+            let password = document.getElementById("adminPassword").value;
+            let loginBtn = document.getElementById("submitLogin");
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loading-spinner"></span>verifying...';
+            const result = await adminLogin(username, password);
+            if (result && result.success) {
+                modal.remove();
+                await renderAdminView();
+                showMessage("👑 Welcome, Administrator");
+            } else {
+                showMessage("❌ Access denied. Use admin / admin123", true);
+                document.getElementById("adminPassword").value = "";
+            }
+            loginBtn.disabled = false;
+            loginBtn.innerHTML = 'Unlock Portal';
+        });
+        document.getElementById("closeModal").addEventListener("click", () => modal.remove());
+        modal.addEventListener("click", (e) => { if (e.target === modal) modal.remove(); });
+    }
+
+    async function renderAdminView() {
+        await refreshData();
+        let app = document.getElementById("app");
+
+        function refreshAdminTable() {
+            let tbody = document.getElementById("adminTableBody");
+            if (!tbody) return;
+            if (registrations.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center py-5" style="color:#cbd5e1;">✨ No registrations yet ✨</td></tr>`;
+            } else {
+                let html = "";
+                [...registrations].reverse().forEach(reg => {
+                    html += `
+                        <tr>
+                            <td style="color: #e2e8f0; font-weight: 500;">${reg.id}</td>
+                            <td style="color: #ffffff !important; font-weight: 700; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px;">${escapeHtml(reg.name)}</td>
+                            <td><span class="badge-event">${escapeHtml(reg.event)}</span></td>
+                            <td><button class="btn btn-sm delete-admin-btn" data-id="${reg.id}" style="border-radius: 40px; padding: 6px 14px; background: #e11d48; color:white; font-weight:600; border:none;">🗑 Delete</button></td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+                document.querySelectorAll(".delete-admin-btn").forEach(btn => {
+                    btn.addEventListener("click", async (e) => {
+                        let id = parseInt(btn.getAttribute("data-id"));
+                        if (confirm("⚠️ Permanently delete this registration?")) {
+                            btn.disabled = true;
+                            btn.innerHTML = '...';
+                            await deleteRegistration(id);
+                            await refreshData();
+                            refreshAdminTable();
+                            document.getElementById("totalCountAdmin").innerText = registrations.length;
+                            showMessage("🗑 Registration removed");
+                        }
+                    });
+                });
+            }
+            document.getElementById("totalCountAdmin").innerText = registrations.length;
+        }
+
+        app.innerHTML = `
+            <div class="card admin-card" style="animation: scaleUp 0.3s ease;">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                    <h2>📋 ADMIN DASHBOARD</h2>
+                    <div class="d-flex gap-2">
+                        <button id="refreshAdminBtn" class="btn-secondary"><span>🔄 Sync</span></button>
+                        <button id="logoutAdminBtn" class="btn-secondary"><span>🚪 Exit</span></button>
+                    </div>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); border-radius: 1rem; padding: 0.8rem 1rem; margin-bottom: 1rem;">
+                    <span style="color:#a5b4fc; font-weight:600;">📊 TOTAL REGISTRATIONS</span> 
+                    <strong id="totalCountAdmin" style="font-size: 1.8rem; margin-left: 0.75rem; color:white;">${registrations.length}</strong>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" style="color:#f1f5f9; background: rgba(0,0,0,0.3); border-radius: 1rem;">
+                        <thead>
+                            <tr><th>ID</th><th>Name</th><th>Event</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="adminTableBody"></tbody>
+                    </table>
+                </div>
+                <button id="backHomeFromAdmin" class="btn-outline" style="width: auto; margin-top: 1rem;">← Back to Registration Portal</button>
+            </div>
+        `;
+        refreshAdminTable();
+        document.getElementById("refreshAdminBtn").addEventListener("click", async () => {
+            await refreshData();
+            refreshAdminTable();
+            showMessage("Data synchronized");
+        });
+        document.getElementById("logoutAdminBtn").addEventListener("click", () => { renderPublicView(); showMessage("Admin session closed"); });
+        document.getElementById("backHomeFromAdmin").addEventListener("click", () => renderPublicView());
+    }
+
+    async function init() {
+        await checkServerStatus();
+        await loadData();
+        renderPublicView();
+        setInterval(async () => {
+            await checkServerStatus();
+            if (isServerOnline && document.querySelector('.admin-card') === null) {
+                await refreshData();
+            }
+        }, 18000);
+    }
+    init();
+</script>
+</body>
+</html>
